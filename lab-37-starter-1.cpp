@@ -1,19 +1,32 @@
 // COMSC-210-5293 | Lab 37 | Yuyi Chen
 
 #include <iostream>
+#include <string>
 using namespace std;
 
+// Function prototypes
+int sum_ascii(string);
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
+    string code = "536B9DFC93AF";
+
+    cout << "Code: " << code << endl;
+    cout << "ASCII sum: " << sum_ascii(code) << endl;
 
     return 0;
+}
+
+// sum_ascii() calculates the sum of ASCII values in a string
+// arguments: string to calculate
+// returns: sum of ASCII values
+int sum_ascii(string code) {
+    int sum = 0;
+
+    for (char ch : code) {
+        sum += (int) ch;
+    }
+
+    return sum;
 }
 
 /* 
