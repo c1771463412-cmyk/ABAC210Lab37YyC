@@ -2,16 +2,32 @@
 
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 // Function prototypes
 int sum_ascii(string);
 
 int main() {
-    string code = "536B9DFC93AF";
+    // Open the data file
+    ifstream fin("lab-37-data-3.txt");
 
-    cout << "Code: " << code << endl;
-    cout << "ASCII sum: " << sum_ascii(code) << endl;
+    if (!fin) {
+        cout << "Error opening file." << endl;
+        return 1;
+    }
+
+    string code;
+    int grandTotal = 0;
+
+    // Read each code and calculate the grand total
+    while (fin >> code) {
+        grandTotal += sum_ascii(code);
+    }
+
+    fin.close();
+
+    cout << "Grand total: " << grandTotal << endl;
 
     return 0;
 }
