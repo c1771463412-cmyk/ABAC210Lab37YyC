@@ -3,10 +3,15 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
+const int HASH_SIZE = 101;
+const int DISPLAY_LIMIT = 100;
+
 // Function prototypes
-int sum_ascii(string);
+int gen_hash_index(string);
 
 int main() {
     // Open the data file
@@ -17,32 +22,53 @@ int main() {
         return 1;
     }
 
-    string code;
-    int grandTotal = 0;
+    // Create the hash table
+    map<int, list<string>> hash_table;
 
-    // Read each code and calculate the grand total
+    string code;
+
+    // Read each code and insert it into the hash table
     while (fin >> code) {
-        grandTotal += sum_ascii(code);
+        int index = gen_hash_index(code);
+        hash_table[index].push_back(code);
     }
 
     fin.close();
 
-    cout << "Grand total: " << grandTotal << endl;
+    // Display the first 100 map entries
+    int count = 0;
+
+    for (const auto& entry : hash_table) {
+        if (count == DISPLAY_LIMIT)
+            break;
+
+        cout << entry.first << ": ";
+
+        for (const string& value : entry.second) {
+            cout << value << " ";
+        }
+
+        cout << endl;
+        count++;
+    }
+
+    cout << "Total map entries: " << hash_table.size() << endl;
+    cout << "Displayed entries: " << count << endl;
 
     return 0;
 }
 
-// sum_ascii() calculates the sum of ASCII values in a string
+// gen_hash_index() generates a hash index for a string
 // arguments: string to calculate
-// returns: sum of ASCII values
-int sum_ascii(string code) {
+// returns: hash index
+int gen_hash_index(string code) {
     int sum = 0;
 
     for (char ch : code) {
         sum += (int) ch;
     }
 
-    return sum;
+    return sum % HASH_SIZE;
 }
 
 /* 
