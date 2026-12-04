@@ -52,9 +52,6 @@ int main() {
         count++;
     }
 
-    cout << "Total map entries: " << hash_table.size() << endl;
-    cout << "Displayed entries: " << count << endl;
-
     return 0;
 }
 
