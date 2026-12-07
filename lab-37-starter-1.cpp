@@ -17,6 +17,7 @@ void printHashTable(const map<int, list<string>>&);
 bool searchKey(const map<int, list<string>>&, string);
 void addKey(map<int, list<string>>&, string);
 void removeKey(map<int, list<string>>&, string);
+void modifyKey(map<int, list<string>>&, string, string);
 
 int main() {
     // Open the data file
@@ -30,7 +31,7 @@ int main() {
     // Create the hash table
     map<int, list<string>> hash_table;
 
-    string code;
+    string code, newCode;
 
     // Read each code and insert it into the hash table
     while (fin >> code) {
@@ -74,6 +75,17 @@ int main() {
             cin >> code;
 
             removeKey(hash_table, code);
+
+            break;
+
+        case 5:
+            cout << "Enter a key to modify: ";
+            cin >> code;
+
+            cout << "Enter the new key: ";
+            cin >> newCode;
+
+            modifyKey(hash_table, code, newCode);
 
             break;
 
@@ -182,6 +194,33 @@ void removeKey(map<int, list<string>>& hash_table, string key) {
         hash_table.erase(index);
 
     cout << "Key removed successfully." << endl;
+}
+
+// modifyKey() modifies an existing key in the hash table
+// arguments: hash table, old key, and new key
+// returns: none
+void modifyKey(map<int, list<string>>& hash_table, string oldKey, string newKey) {
+    if (!searchKey(hash_table, oldKey)) {
+        cout << "Key not found." << endl;
+        return;
+    }
+
+    if (searchKey(hash_table, newKey)) {
+        cout << "New key already exists." << endl;
+        return;
+    }
+
+    int oldIndex = gen_hash_index(oldKey);
+    int newIndex = gen_hash_index(newKey);
+
+    hash_table[oldIndex].remove(oldKey);
+
+    if (hash_table[oldIndex].empty())
+        hash_table.erase(oldIndex);
+
+    hash_table[newIndex].push_back(newKey);
+
+    cout << "Key modified successfully." << endl;
 }
 
 /* 
