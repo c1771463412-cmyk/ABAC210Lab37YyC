@@ -17,7 +17,7 @@ void printHashTable(const map<int, list<string>>&);
 
 int main() {
     // Open the data file
-    ifstream fin("lab-37-data-3.txt");
+    ifstream fin("lab-37-data.txt");
 
     if (!fin) {
         cout << "Error opening file." << endl;
@@ -37,21 +37,17 @@ int main() {
 
     fin.close();
 
-    // Display the first 100 map entries
-    int count = 0;
+    int choice;
 
-    for (const auto& entry : hash_table) {
-        if (count == DISPLAY_LIMIT)
+    displayMenu();
+    cin >> choice;
+
+    switch (choice) {
+        case 1:
+            printHashTable(hash_table);
             break;
-
-        cout << entry.first << ": ";
-
-        for (const string& value : entry.second) {
-            cout << value << " ";
-        }
-
-        cout << endl;
-        count++;
+        default:
+            cout << "Option not implemented yet." << endl;
     }
 
     return 0;
@@ -82,6 +78,27 @@ void displayMenu() {
     cout << "5. Modify a key" << endl;
     cout << "6. Exit" << endl;
     cout << "Enter your choice: ";
+}
+
+// printHashTable() displays the first 100 map entries
+// arguments: hash table
+// returns: none
+void printHashTable(const map<int, list<string>>& hash_table) {
+    int count = 0;
+
+    for (const auto& entry : hash_table) {
+        if (count == DISPLAY_LIMIT)
+            break;
+
+        cout << entry.first << ": ";
+
+        for (const string& value : entry.second) {
+            cout << value << " ";
+        }
+
+        cout << endl;
+        count++;
+    }
 }
 
 /* 
