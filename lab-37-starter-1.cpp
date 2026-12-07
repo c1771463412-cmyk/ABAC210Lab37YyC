@@ -14,10 +14,11 @@ const int DISPLAY_LIMIT = 100;
 int gen_hash_index(string);
 void displayMenu();
 void printHashTable(const map<int, list<string>>&);
+bool searchKey(const map<int, list<string>>&, string);
 
 int main() {
     // Open the data file
-    ifstream fin("lab-37-data.txt");
+    ifstream fin("lab-37-data-3.txt");
 
     if (!fin) {
         cout << "Error opening file." << endl;
@@ -46,6 +47,18 @@ int main() {
         case 1:
             printHashTable(hash_table);
             break;
+
+        case 2:
+            cout << "Enter a key to search for: ";
+            cin >> code;
+
+            if (searchKey(hash_table, code))
+                cout << "Key found." << endl;
+            else
+                cout << "Key not found." << endl;
+
+            break;
+
         default:
             cout << "Option not implemented yet." << endl;
     }
@@ -99,6 +112,23 @@ void printHashTable(const map<int, list<string>>& hash_table) {
         cout << endl;
         count++;
     }
+}
+
+// searchKey() searches for a key in the hash table
+// arguments: hash table and key to search for
+// returns: true if the key is found, false otherwise
+bool searchKey(const map<int, list<string>>& hash_table, string key) {
+    int index = gen_hash_index(key);
+
+    if (hash_table.find(index) == hash_table.end())
+        return false;
+
+    for (const string& value : hash_table.at(index)) {
+        if (value == key)
+            return true;
+    }
+
+    return false;
 }
 
 /* 
