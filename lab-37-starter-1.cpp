@@ -15,6 +15,7 @@ int gen_hash_index(string);
 void displayMenu();
 void printHashTable(const map<int, list<string>>&);
 bool searchKey(const map<int, list<string>>&, string);
+void addKey(map<int, list<string>>&, string);
 
 int main() {
     // Open the data file
@@ -56,6 +57,14 @@ int main() {
                 cout << "Key found." << endl;
             else
                 cout << "Key not found." << endl;
+
+            break;
+
+        case 3:
+            cout << "Enter a key to add: ";
+            cin >> code;
+
+            addKey(hash_table, code);
 
             break;
 
@@ -129,6 +138,22 @@ bool searchKey(const map<int, list<string>>& hash_table, string key) {
     }
 
     return false;
+}
+
+// addKey() adds a new key to the hash table
+// arguments: hash table and key to add
+// returns: none
+void addKey(map<int, list<string>>& hash_table, string key) {
+    if (searchKey(hash_table, key)) {
+        cout << "Key already exists." << endl;
+        return;
+    }
+
+    int index = gen_hash_index(key);
+
+    hash_table[index].push_back(key);
+
+    cout << "Key added successfully." << endl;
 }
 
 /* 
