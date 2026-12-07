@@ -43,55 +43,64 @@ int main() {
 
     int choice;
 
-    displayMenu();
-    cin >> choice;
+    // Repeat the menu until the user chooses to exit
+    do {
+        displayMenu();
 
-    switch (choice) {
-        case 1:
-            printHashTable(hash_table);
+        if (!(cin >> choice))
             break;
 
-        case 2:
-            cout << "Enter a key to search for: ";
-            cin >> code;
+        switch (choice) {
+            case 1:
+                printHashTable(hash_table);
+                break;
 
-            if (searchKey(hash_table, code))
-                cout << "Key found." << endl;
-            else
-                cout << "Key not found." << endl;
+            case 2:
+                cout << "Enter a key to search for: ";
+                cin >> code;
 
-            break;
+                if (searchKey(hash_table, code))
+                    cout << "Key found." << endl;
+                else
+                    cout << "Key not found." << endl;
 
-        case 3:
-            cout << "Enter a key to add: ";
-            cin >> code;
+                break;
 
-            addKey(hash_table, code);
+            case 3:
+                cout << "Enter a key to add: ";
+                cin >> code;
 
-            break;
+                addKey(hash_table, code);
 
-        case 4:
-            cout << "Enter a key to remove: ";
-            cin >> code;
+                break;
 
-            removeKey(hash_table, code);
+            case 4:
+                cout << "Enter a key to remove: ";
+                cin >> code;
 
-            break;
+                removeKey(hash_table, code);
 
-        case 5:
-            cout << "Enter a key to modify: ";
-            cin >> code;
+                break;
 
-            cout << "Enter the new key: ";
-            cin >> newCode;
+            case 5:
+                cout << "Enter a key to modify: ";
+                cin >> code;
 
-            modifyKey(hash_table, code, newCode);
+                cout << "Enter the new key: ";
+                cin >> newCode;
 
-            break;
+                modifyKey(hash_table, code, newCode);
 
-        default:
-            cout << "Option not implemented yet." << endl;
-    }
+                break;
+
+            case 6:
+                cout << "Goodbye!" << endl;
+                break;
+
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
+    } while (choice != 6);
 
     return 0;
 }
