@@ -1,4 +1,4 @@
-// COMSC-210-5293 | Lab 37 | Yuyi Chen
+// COMSC-210-5293 | Lab 38 | Yuyi Chen
 
 #include <iostream>
 #include <string>
@@ -12,6 +12,8 @@ const int DISPLAY_LIMIT = 100;
 
 // Function prototypes
 int gen_hash_index(string);
+void displayMenu();
+void printHashTable(const map<int, list<string>>&);
 
 int main() {
     // Open the data file
@@ -66,6 +68,20 @@ int gen_hash_index(string code) {
     }
 
     return sum % HASH_SIZE;
+}
+
+// displayMenu() displays the menu options
+// arguments: none
+// returns: none
+void displayMenu() {
+    cout << "\nHash Table Menu" << endl;
+    cout << "1. Print the first 100 entries" << endl;
+    cout << "2. Search for a key" << endl;
+    cout << "3. Add a key" << endl;
+    cout << "4. Remove a key" << endl;
+    cout << "5. Modify a key" << endl;
+    cout << "6. Exit" << endl;
+    cout << "Enter your choice: ";
 }
 
 /* 
