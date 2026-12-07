@@ -16,6 +16,7 @@ void displayMenu();
 void printHashTable(const map<int, list<string>>&);
 bool searchKey(const map<int, list<string>>&, string);
 void addKey(map<int, list<string>>&, string);
+void removeKey(map<int, list<string>>&, string);
 
 int main() {
     // Open the data file
@@ -65,6 +66,14 @@ int main() {
             cin >> code;
 
             addKey(hash_table, code);
+
+            break;
+
+        case 4:
+            cout << "Enter a key to remove: ";
+            cin >> code;
+
+            removeKey(hash_table, code);
 
             break;
 
@@ -154,6 +163,25 @@ void addKey(map<int, list<string>>& hash_table, string key) {
     hash_table[index].push_back(key);
 
     cout << "Key added successfully." << endl;
+}
+
+// removeKey() removes a key from the hash table
+// arguments: hash table and key to remove
+// returns: none
+void removeKey(map<int, list<string>>& hash_table, string key) {
+    if (!searchKey(hash_table, key)) {
+        cout << "Key not found." << endl;
+        return;
+    }
+
+    int index = gen_hash_index(key);
+
+    hash_table[index].remove(key);
+
+    if (hash_table[index].empty())
+        hash_table.erase(index);
+
+    cout << "Key removed successfully." << endl;
 }
 
 /* 
